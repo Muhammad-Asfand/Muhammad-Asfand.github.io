@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Muhammad Asfand Hafeez | Personal Homepage</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-alt: #030712;
+      --card: #020617;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.08);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #0f172a, #020617 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-brand {
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      padding: 0.25rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .nav-links a:hover {
+      background: var(--accent-soft);
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.4fr);
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .badge-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--muted);
+    }
+
+    .hero h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(2.2rem, 4vw, 2.8rem);
+    }
+
+    .hero-title-accent {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-text {
+      font-size: 0.95rem;
+      color: #d1d5db;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s, transform 0.1s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1120;
+    }
+
+    .btn-primary:hover {
+      background: #0ea5e9;
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.9);
+      text-decoration: none;
+    }
+
+    .icon {
+      margin-right: 0.4rem;
+      font-size: 1rem;
+    }
+
+    .contact-list {
+      font-size: 0.9rem;
+      list-style: none;
+      padding: 0;
+      margin: 0 0 0.75rem;
+    }
+
+    .contact-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--muted);
+    }
+
+    .contact-label {
+      font-weight: 500;
+      color: #e5e7eb;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .section {
+      margin-top: 2.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    .section-tagline {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.4fr);
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.08), rgba(15, 23, 42, 0.95));
+      border-radius: 1rem;
+      padding: 1.2rem 1.25rem;
+      border: 1px solid var(--border);
+    }
+
+    .card-plain {
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .card-title {
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+
+    .card-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .list-item + .list-item {
+      margin-top: 0.9rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid #111827;
+    }
+
+    .edu-degree {
+      font-weight: 600;
+    }
+
+    .edu-school {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .edu-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .pub-item {
+      margin-bottom: 0.8rem;
+    }
+
+    .pub-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.08rem 0.4rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      margin-right: 0.35rem;
+    }
+
+    .pub-title {
+      font-weight: 500;
+    }
+
+    .pub-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.7rem;
+    }
+
+    .award {
+      font-size: 0.9rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.75rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px dashed var(--border);
+    }
+
+    .award-title {
+      font-weight: 500;
+    }
+
+    .award-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+      }
+      .grid-two {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      main {
+        padding-inline: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="nav-brand">Muhammad Asfand Hafeez</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#experience">Experience</a>
+        <a href="#publications">Publications</a>
+        <a href="#awards">Awards</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero / About -->
+    <section class="hero" id="about">
+      <div>
+        <div class="badge-row">
+          <span class="badge">Cybersecurity</span>
+          <span class="badge">Post-Quantum Cryptography</span>
+          <span class="badge">GPU Acceleration</span>
+        </div>
+        <h1>
+          Muhammad Asfand <span class="hero-title-accent">Hafeez</span>
+        </h1>
+        <p class="hero-subtitle">
+          PhD student in Computer Science at Florida Atlantic University, focusing on secure smart grid communication, post-quantum cryptography, and high performance computing.
+        </p>
+        <p class="hero-text">
+          I work at the intersection of secure communication systems, post-quantum cryptography, and GPU optimized implementations. My research targets scalable cryptographic solutions for smart grids, IoT, and cloud environments.
+        </p>
+
+        <div class="hero-actions">
+          <!-- Replace CV_Asfand.pdf with the actual filename you upload to this repository -->
+          <a href="CV_Asfand.pdf" class="btn btn-primary">
+            <span class="icon">⬇</span>
+            Download CV
+          </a>
+          <a href="#contact" class="btn btn-ghost">
+            <span class="icon">✉</span>
+            Get in touch
+          </a>
+        </div>
+
+        <ul class="contact-list">
+          <li><span class="contact-label">Location:</span> Boca Raton, Florida, United States</li>
+          <li><span class="contact-label">Email:</span> <a href="mailto:muhammadasfandh@gmail.com">muhammadasfandh@gmail.com</a></li>
+          <li><span class="contact-label">Phone:</span> <a href="tel:+17853203265">+1 785 320 3265</a></li>
+        </ul>
+        <div class="pill-row">
+          <!-- Replace the # with your actual profile links -->
+          <a class="pill" href="#" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="pill" href="#" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="pill" href="mailto:muhammadasfandh@gmail.com">Email</a>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card card-plain">
+          <div class="card-title">Research interests</div>
+          <p class="muted">
+            Parallel computing, post-quantum cryptography (PQC), zero knowledge proof, protocol design, key management, quantum key distribution, and side channel analysis.
+          </p>
+          <div class="pill-row">
+            <span class="pill">Smart grid security</span>
+            <span class="pill">Post-quantum KEM</span>
+            <span class="pill">GPU acceleration</span>
+            <span class="pill">IoT security</span>
+            <span class="pill">Side channel attacks</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Research & projects -->
+    <section class="section" id="research">
+      <div class="section-header">
+        <h2 class="section-title">Research & projects</h2>
+        <p class="section-tagline">Selected funded and collaborative work</p>
+      </div>
+
+      <div class="grid-two">
+        <div class="card">
+          <div class="card-title">Quantum resistant protocols for smart grids</div>
+          <div class="card-subtitle">Department of Energy, United States</div>
+          <div class="card-meta">Research Assistant, ISCAAS Laboratory · Aug 2024 - present</div>
+          <p class="muted">
+            Designing and implementing optimized, quantum resistant communication protocols for smart grid infrastructure using post quantum cryptography primitives suitable for large scale deployment.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">GPU optimized PQC for IoT</div>
+          <div class="card-subtitle">Brain Korea 21 program, South Korea</div>
+          <div class="card-meta">Research Assistant · Mar 2022 - Jan 2024</div>
+          <p class="muted">
+            Implemented and optimized post quantum cryptography algorithms on GPUs to make advanced KEM and signature schemes practical for constrained IoT devices through high throughput offloading.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Correlation attacks on Tor networks</div>
+          <div class="card-subtitle">Agency for Defence Development, South Korea</div>
+          <div class="card-meta">Research Assistant · May 2022 - Jan 2024</div>
+          <p class="muted">
+            Developed GPU accelerated correlation attacks to de anonymize Tor traffic, improving understanding of attack surfaces in anonymous communication systems and informing future defensive designs.
+          </p>
+        </div>
+
+        <div class="card card-plain">
+          <div class="card-title">Doctoral dissertation</div>
+          <div class="card-subtitle">Florida Atlantic University</div>
+          <div class="card-meta">Jan 2024 - present</div>
+          <p class="muted">
+            Design and implementation of a quantum resistant key exchange protocol for smart grids with a focus on scalability, resilience, and efficient key management across heterogeneous devices.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & education -->
+    <section class="section" id="experience">
+      <div class="section-header">
+        <h2 class="section-title">Experience & education</h2>
+        <p class="section-tagline">Academic path and research roles</p>
+      </div>
+
+      <div class="grid-two">
+        <div>
+          <h3>Experience</h3>
+          <ul class="list">
+            <li class="list-item">
+              <div class="card-title">Research Assistant, Team Lead for Cybersecurity</div>
+              <div class="card-subtitle">ISCAAS Laboratory, Florida Atlantic University · Boca Raton, USA</div>
+              <div class="card-meta">Jan 2024 - present</div>
+            </li>
+            <li class="list-item">
+              <div class="card-title">Research Assistant</div>
+              <div class="card-subtitle">Information Security & Machine Learning Lab · Seongnam-si, South Korea</div>
+              <div class="card-meta">Mar 2022 - Jan 2024</div>
+            </li>
+            <li class="list-item">
+              <div class="card-title">Trainee Engineer (Intern)</div>
+              <div class="card-subtitle">LESCO · Lahore, Pakistan</div>
+              <div class="card-meta">Jul 2021 - Sep 2021</div>
+            </li>
+            <li class="list-item">
+              <div class="card-title">Intern</div>
+              <div class="card-subtitle">University of Management & Technology · Lahore, Pakistan</div>
+              <div class="card-meta">Jun 2019 - Jul 2019</div>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Education</h3>
+          <ul class="list">
+            <li class="list-item">
+              <div class="edu-degree">PhD in Computer Science</div>
+              <div class="edu-school">Florida Atlantic University · Boca Raton, USA</div>
+              <div class="edu-meta">Jan 2024 - present · GPA 4.00 / 4.00</div>
+              <div class="edu-meta">Dissertation: Design and implementation of the key exchange protocol for smart grids.</div>
+            </li>
+            <li class="list-item">
+              <div class="edu-degree">Master of Engineering</div>
+              <div class="edu-school">Gachon University · Seongnam-si, South Korea</div>
+              <div class="edu-meta">Mar 2022 - Jan 2024 · Grade 4.38 / 4.50</div>
+              <div class="edu-meta">Dissertation: GPU based implementation of post quantum cryptography.</div>
+            </li>
+            <li class="list-item">
+              <div class="edu-degree">BS in Electrical Engineering</div>
+              <div class="edu-school">University of Management and Technology · Lahore, Pakistan</div>
+              <div class="edu-meta">Oct 2017 - Oct 2021 · GPA 3.89 / 4.00</div>
+              <div class="edu-meta">Dissertation: Side channel attack on AES and countermeasures using FPGA.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section" id="skills">
+        <div class="section-header">
+          <h2 class="section-title">Skills</h2>
+          <p class="section-tagline">Technical stack and tools</p>
+        </div>
+        <div class="card card-plain">
+          <div class="card-title">Programming languages</div>
+          <p class="muted">C, C++, CUDA, SageMath, Python, Verilog, MATLAB, PyCUDA, LaTeX.</p>
+          <div class="card-title" style="margin-top: 0.75rem;">Software and tools</div>
+          <p class="muted">
+            CUDA, MATLAB, PyCharm, Xilinx Vivado IDE, LTSpice, Proteus, NI Multisim, Arduino IDE, STM32Cube, EVE-NG.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Publications -->
+    <section class="section" id="publications">
+      <div class="section-header">
+        <h2 class="section-title">Publications</h2>
+        <p class="section-tagline">Selected journal and conference papers</p>
+      </div>
+
+      <div class="grid-two">
+        <div>
+          <h3>Recent work</h3>
+          <div class="pub-item">
+            <span class="pub-tag">Letter</span>
+            <div class="pub-title">
+              Hafeez M A, Lee W K, Munir A, Hwang S O. Parallel optimization of NTT for Kyber key encapsulation mechanism using GPU accelerated Plantard arithmetic.
+            </div>
+            <div class="pub-meta">IEEE Embedded Systems Letters, 2025.</div>
+          </div>
+
+          <div class="pub-item">
+            <span class="pub-tag">Journal</span>
+            <div class="pub-title">
+              Hafeez M A, Shakib K H, Munir A. A secure and scalable authentication and communication protocol for smart grids.
+            </div>
+            <div class="pub-meta">Journal of Cybersecurity and Privacy, 2025.</div>
+          </div>
+
+          <div class="pub-item">
+            <span class="pub-tag">Journal</span>
+            <div class="pub-title">
+              Hafeez M A, Lee W K, Karmakar A, Hwang S O. Efficient TMVP based polynomial convolution on GPU for post quantum cryptography targeting IoT applications.
+            </div>
+            <div class="pub-meta">IEEE Internet of Things Journal, 2024.</div>
+          </div>
+
+          <div class="pub-item">
+            <span class="pub-tag">Journal</span>
+            <div class="pub-title">
+              Hafeez M A, Lee W K, Karmakar A, Hwang S O. High throughput acceleration of Scabbard key exchange and key encapsulation mechanism using tensor cores on GPU for IoT applications.
+            </div>
+            <div class="pub-meta">IEEE Internet of Things Journal, 2023.</div>
+          </div>
+        </div>
+
+        <div>
+          <h3>Additional publications</h3>
+          <div class="pub-item">
+            <span class="pub-tag">Journal</span>
+            <div class="pub-title">
+              Waseem H M, Hafeez M A, Ahmed S, et al. Constructing highly nonlinear cryptographic balanced Boolean functions on learning capabilities of recurrent neural networks.
+            </div>
+            <div class="pub-meta">IEEE Access, 2024.</div>
+          </div>
+
+          <div class="pub-item">
+            <span class="pub-tag">Journal</span>
+            <div class="pub-title">
+              Hafeez M A, Ali Y, Han K H, Hwang S O. GPU accelerated deep learning based correlation attack on Tor networks.
+            </div>
+            <div class="pub-meta">IEEE Access, 2023.</div>
+          </div>
+
+          <div class="pub-item">
+            <span class="pub-tag">Journal</span>
+            <div class="pub-title">
+              Hafeez M A, Mazyad Hazzazi M, Tariq H, et al. A low overhead countermeasure against differential power analysis for AES block cipher.
+            </div>
+            <div class="pub-meta">Applied Sciences, 2021.</div>
+          </div>
+
+          <div class="pub-item">
+            <span class="pub-tag">Under review</span>
+            <div class="pub-title">
+              AmphiKey: A dual mode secure authenticated key encapsulation protocol for smart grid.
+            </div>
+            <div class="pub-meta">Submitted to IEEE Transactions on Dependable and Secure Computing.</div>
+          </div>
+
+          <div class="pub-item">
+            <span class="pub-tag">Under review</span>
+            <div class="pub-title">
+              GPU accelerated post quantum cryptography based authentication and secret key establishment protocol for smart grid.
+            </div>
+            <div class="pub-meta">Submitted to ACM Transactions on Cyber Physical Systems.</div>
+          </div>
+
+          <div class="pub-item">
+            <span class="pub-tag">Under review</span>
+            <div class="pub-title">
+              A secret key establishment protocol for smart grid with dynamic trust management.
+            </div>
+            <div class="pub-meta">Submitted to IEEE Transactions on Smart Grid.</div>
+          </div>
+
+          <div class="pub-item">
+            <span class="pub-tag">Conference</span>
+            <div class="pub-title">
+              LSEG: A lightweight and secure key exchange protocol for smart grid communication.
+            </div>
+            <div class="pub-meta">PKC 2026.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honors & awards -->
+    <section class="section" id="awards">
+      <div class="section-header">
+        <h2 class="section-title">Honors & awards</h2>
+        <p class="section-tagline">Recognition for research and academic excellence</p>
+      </div>
+
+      <div class="awards-grid">
+        <div class="award">
+          <div class="award-title">Certificate of Recognition for Research</div>
+          <div class="award-meta">Department of Engineering and Computer Science, Florida Atlantic University · 2024</div>
+        </div>
+        <div class="award">
+          <div class="award-title">Best Paper Award</div>
+          <div class="award-meta">BK21 FAST Intelligence Convergence Center · 2023</div>
+        </div>
+        <div class="award">
+          <div class="award-title">1st place, South Korea region</div>
+          <div class="award-meta">IEEE Xtreme Programming Competition 16.0 · 2022</div>
+        </div>
+        <div class="award">
+          <div class="award-title">Patron's Gold Medal for Academic Excellence</div>
+          <div class="award-meta">University of Management and Technology · 2021</div>
+        </div>
+        <div class="award">
+          <div class="award-title">Rector's Innovation Award</div>
+          <div class="award-meta">University of Management and Technology · 2021</div>
+        </div>
+        <div class="award">
+          <div class="award-title">Appreciation Medal</div>
+          <div class="award-meta">FAST Cable Limited · 2021</div>
+        </div>
+        <div class="award">
+          <div class="award-title">Rector's Merit Awards (2)</div>
+          <div class="award-meta">University of Management and Technology · 2017 - 2021</div>
+        </div>
+        <div class="award">
+          <div class="award-title">Dean's Merit Awards (4)</div>
+          <div class="award-meta">University of Management and Technology · 2017 - 2021</div>
+        </div>
+        <div class="award">
+          <div class="award-title">1st prize, Mechnofest Project Competition</div>
+          <div class="award-meta">University of Lahore · 2020</div>
+        </div>
+        <div class="award">
+          <div class="award-title">2nd prize, Engineering Innovation Award</div>
+          <div class="award-meta">Pakistan International Auto Show · 2020</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="section-header">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-tagline">Feel free to reach out for collaborations or opportunities</p>
+      </div>
+      <div class="card card-plain">
+        <p class="muted">
+          The best way to contact me is by email. I am open to collaborations on projects related to smart grid security, post quantum cryptography, and high performance cryptographic implementations.
+        </p>
+        <ul class="contact-list">
+          <li><span class="contact-label">Email:</span> <a href="mailto:muhammadasfandh@gmail.com">muhammadasfandh@gmail.com</a></li>
+          <li><span class="contact-label">Phone:</span> <a href="tel:+17853203265">+1 785 320 3265</a></li>
+          <li><span class="contact-label">Location:</span> Boca Raton, Florida, United States</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Muhammad Asfand Hafeez. All rights reserved.</div>
+      <div>Last updated for PhD studies at Florida Atlantic University.</div>
+    </footer>
+  </main>
+
+  <script>
+    // Set current year automatically
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
